@@ -1,34 +1,32 @@
-# MediStore Frontend (b6a4-frontend)
+# MediStore Frontend
 
-Next.js (App Router) frontend for MediStore, an OTC medicine e-commerce platform with role-based experiences for:
+Next.js (App Router) frontend for MediStore, a premium OTC medicine e-commerce platform with specialized role-based experiences for Customers, Sellers, and Admins.
 
-- `CUSTOMER`
-- `SELLER`
-- `ADMIN`
+## ✨ Key Features
 
-## Tech Stack
+- **🤖 AI Prescription Scanning**: Upload medical prescriptions and let our AI (Tesseract.js OCR) automatically detect and suggest medicines to add to your cart.
+- **📊 Custom Analytics Engine**: Lightweight, high-performance dashboards for all roles using a custom SVG-based charting engine (no heavy external chart libraries).
+- **🔔 Real-Time Notifications**: Instant updates for order status, inventory alerts, and platform events via Socket.IO.
+- **🛍️ Complete E-commerce Flow**: Responsive shop with advanced filtering, debounced search, persistent cart (Redux), and secure checkout.
+- **👨‍💼 Seller Hub**: Specialized portal for inventory management, medicine listings, and order fulfillment tracking.
+- **🛠️ Admin Command Center**: Platform-wide control over users, orders, categories, and brand management.
+- **🔐 Secure Auth**: Robust session management powered by Better Auth.
 
-- Next.js App Router + TypeScript
-- Tailwind CSS
-- Redux Toolkit + redux-persist (cart)
-- Better Auth client (sessions)
-- Socket.IO client (real-time notifications)
+## 🛠️ Tech Stack
 
-## Features
+- **Framework**: [Next.js 15+](https://nextjs.org/) (App Router)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **State Management**: [Redux Toolkit](https://redux-toolkit.js.org/) + redux-persist
+- **Authentication**: [Better Auth](https://www.better-auth.com/)
+- **Real-time**: [Socket.IO Client](https://socket.io/)
+- **AI/OCR**: [Tesseract.js](https://tesseract.projectnaptha.com/)
+- **Icons**: [Lucide React](https://lucide.dev/)
 
-- Homepage with hero + sections, responsive UI
-- Shop: browse + filter + debounced search
-- Medicine details page
-- Cart + checkout (Cash on Delivery)
-- Orders list + order details + review flow (from delivered order items)
-- Seller: inventory + add medicine + seller orders status updates
-- Admin: users + orders + categories + brands
-- Role-aware analytics dashboard (customer/seller/admin) with charts
-- Notifications: bell icon + offcanvas panel + unread badge (real-time)
+## 🚀 Getting Started
 
-## Environment Variables
+### Environment Variables
 
-Create `b6a4-frontend/.env`:
+Create a `.env` file in the root directory:
 
 ```env
 BACKEND_URL=http://localhost:5000/api
@@ -37,94 +35,41 @@ FRONTEND_URL=http://localhost:3000/
 API_URL=http://localhost:5000/api
 AUTH_URL=http://localhost:5000/api/auth
 
-NEXT_PUBLIC_TEST=test-value
 NEXT_PUBLIC_API_URL=http://localhost:5000/api
 ```
 
-Notes:
-- Server-side fetches use `API_URL` (not `NEXT_PUBLIC_API_URL`).
-- Client-side services use `NEXT_PUBLIC_API_URL` (via `src/services/api-base.ts`).
-
-## Install
+### Installation
 
 ```bash
-cd b6a4-frontend
+# Install dependencies
 pnpm install
-```
 
-## Scripts
-
-```bash
-pnpm run dev
-pnpm run build
-pnpm run start
-pnpm run lint
-```
-
-## Routes (Implemented)
-
-Public / Guest:
-- `/`
-- `/shop`
-- `/shop/[id]`
-- `/signin` (guest-only)
-- `/signup` (guest-only)
-
-Authenticated:
-- `/dashboard`
-- `/profile`
-
-Customer-only:
-- `/cart`
-- `/checkout`
-- `/orders`
-- `/orders/[id]`
-
-Seller/Admin:
-- `/seller/dashboard`
-- `/seller/medicines`
-- `/seller/medicines/add`
-- `/seller/orders`
-
-Admin-only:
-- `/admin`
-- `/admin/users`
-- `/admin/orders`
-- `/admin/categories`
-- `/admin/brands`
-
-## Local Run
-
-Start backend first, then frontend:
-
-```bash
-cd b6a4-frontend
+# Run development server
 pnpm run dev
 ```
 
-App runs at `http://localhost:3000`.
+The app will be available at `http://localhost:3000`.
 
-## Test Journeys
+## 📂 Project Structure
 
-Customer:
-1. Sign up as customer.
-2. Browse `/shop`, open a medicine, add to cart.
-3. Checkout to place order.
-4. Track in `/orders`, open `/orders/[id]`.
-5. After `DELIVERED`, submit review from order item.
+- `src/app`: App Router pages and layouts.
+- `src/components/modules`: Feature-specific UI components (Dashboard, Shop, Prescription, etc.).
+- `src/components/ui`: Reusable design system components (Shadcn UI).
+- `src/services`: API integration layer.
+- `src/redux`: Global state management for cart and UI preferences.
 
-Seller:
-1. Sign up as seller.
-2. Add medicine via `/seller/medicines/add`.
-3. View `/seller/orders` and update status transitions.
+## 🛣️ Navigation
 
-Admin:
-1. Seed admin in backend and sign in.
-2. Manage users, orders, categories, brands.
+| Access | Routes |
+| :--- | :--- |
+| **Public** | `/`, `/shop`, `/shop/[id]`, `/signin`, `/signup` |
+| **Customer** | `/dashboard`, `/profile`, `/cart`, `/checkout`, `/orders` |
+| **Seller** | `/seller/dashboard`, `/seller/medicines`, `/seller/orders` |
+| **Admin** | `/admin`, `/admin/users`, `/admin/orders`, `/admin/categories`, `/admin/brands` |
 
-## Notifications (Real-time)
+## 🧪 Test Journeys
 
-- Bell icon in navbar opens an offcanvas panel.
-- New events appear in real-time using Socket.IO when backend supports websockets.
+1. **AI Flow**: From the homepage, click "Upload Prescription", choose an image, and see detected medicines matched with the store inventory.
+2. **Checkout Flow**: Browse `/shop`, add items to cart, and complete checkout.
+3. **Analytics Flow**: Sign in as Seller or Admin to view real-time revenue trends and distribution charts.
 
-If your backend is deployed as serverless without websockets, notifications will still work via manual refresh but realtime events require a persistent backend host.
